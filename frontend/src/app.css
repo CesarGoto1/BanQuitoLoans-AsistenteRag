@@ -1,3 +1,513 @@
 body {
   margin: 0;
 }
+.bq-app.bq-ui {
+  min-height: 100dvh;
+  background: var(--bq-background);
+  display: flex;
+  flex-direction: column;
+}
+.bq-ui .bq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  padding: 17px max(32px, calc((100vw - 1280px) / 2));
+  background: white;
+  border-bottom: 1px solid var(--bq-border);
+  gap: 20px;
+}
+.bq-ui .bq-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.bq-ui .bq-portal-name {
+  border-left: 1px solid var(--bq-border);
+  padding-left: 22px;
+  font-size: 13px;
+  color: var(--bq-muted);
+}
+.bq-ui .bq-account {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.bq-ui .bq-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  color: var(--bq-primary);
+  background: var(--bq-soft);
+  font-size: 12px;
+  font-weight: 650;
+}
+.bq-ui .bq-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+.bq-ui .bq-user-name small {
+  display: block;
+  color: #718292;
+  font-size: 10px;
+  font-weight: 400;
+}
+.bq-ui .bq-nav {
+  padding: 0 max(32px, calc((100vw - 1280px) / 2));
+  background: white;
+  border-bottom: 1px solid var(--bq-border);
+}
+.bq-ui .bq-nav a {
+  display: inline-block;
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--bq-yellow);
+  color: var(--bq-primary);
+  font-weight: 650;
+  font-size: 13px;
+  text-decoration: none;
+}
+.bq-ui .bq-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1280px;
+  padding: 28px 32px 58px;
+  margin: 0 auto;
+}
+.bq-ui .bq-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px max(32px, calc((100vw - 1280px) / 2));
+  border-top: 1px solid #e5ecf2;
+  color: #738695;
+  font-size: 10px;
+}
+.bq-ui .bq-skip {
+  position: fixed;
+  top: -60px;
+  left: 12px;
+  z-index: 100;
+  background: white;
+  padding: 10px;
+  color: var(--bq-primary);
+}
+.bq-ui .bq-skip:focus {
+  top: 12px;
+}
+.bq-ui .bq-client-welcome {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 70px;
+  padding: 55px 0 64px;
+}
+.bq-ui .bq-client-welcome h1 {
+  font-size: clamp(34px, 3.2vw, 46px);
+  letter-spacing: -1.4px;
+  line-height: 1.2;
+  margin: 17px 0 24px;
+  color: var(--bq-dark);
+}
+.bq-ui .bq-client-welcome p {
+  font-size: 14px;
+  color: #587082;
+  line-height: 1.9;
+  max-width: 500px;
+}
+.bq-ui .bq-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 27px;
+  color: var(--bq-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-underline-offset: 6px;
+}
+.bq-ui .bq-home-art {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+.bq-ui .bq-home-art > svg {
+  width: 220px;
+  height: 220px;
+  padding: 25px;
+  border-radius: 36px;
+  background: var(--bq-primary);
+  box-shadow: 0 18px 45px #035f9915;
+  transform: rotate(-7deg);
+}
+.bq-ui .bq-home-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 290px;
+  height: 290px;
+  border: 1px solid #d3e3ee;
+  border-radius: 50%;
+  background: #edf5fb;
+  box-shadow: 0 0 0 24px #f3f8fc;
+}
+.bq-ui .bq-home-orbit::after {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--bq-yellow);
+  top: 20px;
+  right: 32px;
+}
+.bq-ui .bq-art-label {
+  position: absolute;
+  bottom: 18px;
+  right: 30px;
+  background: white;
+  box-shadow: 0 4px 20px #10395512;
+  border: 1px solid #e1ebf3;
+  border-radius: 99px;
+  padding: 11px 16px;
+  font-size: 11px;
+  color: #335e79;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bq-ui .bq-art-label i {
+  width: 6px;
+  height: 6px;
+  background: #0f7543;
+  border-radius: 50%;
+}
+.bq-ui .bq-home-guide {
+  padding: 32px 0;
+  border-block: 1px solid var(--bq-border);
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 35px;
+}
+.bq-ui .bq-home-guide h2 {
+  font-size: 20px;
+  margin-top: 9px;
+  color: var(--bq-dark);
+}
+.bq-ui .bq-home-guide ol {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.bq-ui .bq-home-guide li {
+  flex: 1;
+}
+.bq-ui .bq-home-guide li > span {
+  display: block;
+  color: #9db8cc;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.bq-ui .bq-home-guide strong {
+  font-size: 12px;
+  font-weight: 650;
+}
+.bq-ui .bq-home-guide p {
+  color: #687e8f;
+  font-size: 11px;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.bq-ui .bq-home-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 23px;
+  max-width: 730px;
+  color: #738898;
+  font-size: 11px;
+}
+.bq-ui .bq-home-note svg {
+  width: 18px;
+  height: 18px;
+}
+.bq-ui.bq-login-layout {
+  display: grid;
+  grid-template-columns: 48% 52%;
+}
+.bq-ui .bq-login-brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  padding: 50px 12%;
+  background: #035f99;
+  color: white;
+  overflow: hidden;
+}
+.bq-ui .bq-login-brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 550px;
+  height: 550px;
+  right: -330px;
+  bottom: -330px;
+  border-radius: 50%;
+  border: 70px solid #ffffff0a;
+  box-shadow: 0 0 0 50px #ffffff03;
+}
+.bq-ui .bq-login-brand::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, #ffffff0c, transparent 70%);
+}
+.bq-ui .bq-login-story {
+  margin-block: 65px;
+  max-width: 430px;
+}
+.bq-ui .bq-login-story .bq-eyebrow {
+  color: #afd3eb;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.bq-ui .bq-login-story h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 1.28;
+  letter-spacing: -1.2px;
+  margin: 25px 0;
+  color: white;
+}
+.bq-ui .bq-login-story em {
+  font-style: normal;
+  color: var(--bq-yellow);
+}
+.bq-ui .bq-login-story p {
+  max-width: 330px;
+  color: #c5dfef;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.bq-ui .bq-login-rule {
+  width: 42px;
+  height: 3px;
+  background: var(--bq-yellow);
+  margin-top: 35px;
+}
+.bq-ui .bq-login-foot {
+  color: #a6cce4;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+.bq-ui .bq-login-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 60px 40px;
+  background: #fff;
+}
+.bq-ui .bq-login-form {
+  width: 100%;
+  max-width: 355px;
+}
+.bq-ui .bq-login-form > .bq-eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+.bq-ui .bq-login-form h2 {
+  margin: 12px 0;
+  font-size: 28px;
+  color: var(--bq-dark);
+  letter-spacing: -0.7px;
+}
+.bq-ui .bq-login-form > p {
+  color: #687e8e;
+  font-size: 13px;
+  margin-bottom: 35px;
+  line-height: 1.8;
+}
+.bq-ui .bq-login-form label {
+  margin-bottom: 20px;
+  color: #405b6f;
+  font-size: 12px;
+}
+.bq-ui .bq-login-form input {
+  background: #f8fafc;
+  min-height: 48px;
+  font-size: 13px;
+}
+.bq-ui .bq-login-form > .bq-button {
+  width: 100%;
+  margin-top: 8px;
+  justify-content: space-between;
+  padding-inline: 23px;
+  min-height: 48px;
+}
+.bq-ui .bq-login-help {
+  display: flex;
+  gap: 10px;
+  color: #7b8f9d;
+  font-size: 10px;
+  padding-top: 27px;
+  align-items: flex-start;
+  line-height: 1.8;
+}
+.bq-ui .bq-login-help svg {
+  width: 17px;
+  height: 17px;
+}
+.bq-ui .bq-login-copyright {
+  position: absolute;
+  bottom: 28px;
+  color: #8b9ba7;
+  font-size: 9px;
+}
+.bq-ui.bq-initial {
+  justify-content: center;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .bq-ui .bq-header,
+  .bq-ui .bq-nav {
+    padding-inline: 24px;
+  }
+  .bq-ui .bq-header-brand {
+    gap: 14px;
+  }
+  .bq-ui .bq-portal-name {
+    padding-left: 14px;
+  }
+  .bq-ui .bq-main {
+    padding-inline: 24px;
+  }
+  .bq-ui .bq-client-welcome {
+    gap: 25px;
+    padding-top: 40px;
+  }
+  .bq-ui .bq-home-art {
+    transform: scale(0.85);
+  }
+  .bq-ui .bq-home-guide {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .bq-ui .bq-home-guide ol {
+    gap: 24px;
+  }
+  .bq-ui .bq-login-brand {
+    padding: 38px 10%;
+  }
+}
+@media (max-width: 600px) {
+  .bq-ui .bq-header {
+    padding: 15px 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .bq-ui .bq-header-brand {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .bq-ui .bq-brand {
+    font-size: 22px;
+  }
+  .bq-ui .bq-brand-sign {
+    width: 30px;
+    height: 30px;
+  }
+  .bq-ui .bq-portal-name {
+    font-size: 11px;
+    border: 0;
+  }
+  .bq-ui .bq-account {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .bq-ui .bq-user-name {
+    margin-right: auto;
+  }
+  .bq-ui .bq-nav {
+    padding-inline: 10px;
+  }
+  .bq-ui .bq-main {
+    padding: 22px 16px 70px;
+  }
+  .bq-ui .bq-breadcrumb {
+    font-size: 10px;
+  }
+  .bq-ui .bq-client-welcome {
+    grid-template-columns: 1fr;
+    padding: 18px 0 32px;
+    gap: 30px;
+  }
+  .bq-ui .bq-client-welcome h1 {
+    font-size: 34px;
+  }
+  .bq-ui .bq-client-welcome p {
+    font-size: 13px;
+  }
+  .bq-ui .bq-home-art {
+    height: 215px;
+    transform: scale(0.8);
+    margin-block: -20px;
+  }
+  .bq-ui .bq-home-guide ol {
+    flex-direction: column;
+    gap: 22px;
+  }
+  .bq-ui .bq-home-guide li {
+    display: flex;
+    gap: 16px;
+  }
+  .bq-ui .bq-footer {
+    padding: 18px 16px 80px;
+    font-size: 9px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .bq-ui.bq-login-layout {
+    grid-template-columns: 1fr;
+  }
+  .bq-ui .bq-login-brand {
+    min-height: 0;
+    padding: 25px;
+    gap: 25px;
+  }
+  .bq-ui .bq-login-story {
+    margin: 20px 0 8px;
+  }
+  .bq-ui .bq-login-story h1 {
+    font-size: 30px;
+    margin: 16px 0;
+  }
+  .bq-ui .bq-login-story p {
+    font-size: 12px;
+  }
+  .bq-ui .bq-login-rule,
+  .bq-ui .bq-login-foot {
+    display: none;
+  }
+  .bq-ui .bq-login-main {
+    padding: 42px 25px 70px;
+  }
+  .bq-ui .bq-login-form h2 {
+    font-size: 25px;
+  }
+  .bq-ui .bq-login-copyright {
+    bottom: 20px;
+  }
+}

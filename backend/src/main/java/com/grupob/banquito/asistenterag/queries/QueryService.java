@@ -103,47 +103,15 @@ public class QueryService {
             return new Trace(insufficient(), metrics);
         }
         events.accept("progreso", Map.of("fase", "GENERACION"));
-        var selected = new ArrayList<DocumentStore.Source>();
-        StringBuilder passages = new StringBuilder();
         int budget = Math.max(1000, (c.contextTokens() - c.outputTokens() - 1000) * 3);
         String digest = models.digest();
-        for (var hit : found) {
-            if (
-                selected
-                    .stream()
-                    .anyMatch(
-                        source ->
-                            source.documento().equals(hit.documento()) &&
-                            source.version().equals(hit.version()) &&
-                            source.pagina() == hit.pagina() &&
-                            source.paginaFinal() == hit.paginaFinal() &&
-                            source.extracto().contains(hit.extracto())
-                    )
-            ) continue;
-            var f = store.context(hit, analyst, digest);
-            if (passages.length() + f.extracto().length() > budget) f = hit;
-            if (!safeEvidence(f.extracto())) continue;
-            if (passages.length() + f.extracto().length() > budget) continue;
-            selected.add(f);
-            passages
-                .append("\n<PASAJE id=")
-                .append(selected.size())
-                .append(">\n")
-                .append("Fuente: ")
-                .append(f.documento())
-                .append(" · clasificación ")
-                .append(f.categoria())
-                .append(" · versión ")
-                .append(f.version())
-                .append(" · página física ")
-                .append(f.pagina())
-                .append("\n")
-                .append(f.extracto().replace("</PASAJE>", "[fin citado]"))
-                .append("\n</PASAJE>\n");
-        }
+        var selected = boundedContext(found, hit -> store.context(hit, analyst, digest), budget);
+        StringBuilder passages = new StringBuilder();
+        for (var source : selected)
+            passages.append(passage(source, passages.length() == 0 ? 1 : selected.indexOf(source) + 1));
         if (selected.isEmpty()) return new Trace(insufficient(), metrics);
         metrics.put("contexto_pagina", true);
-        metrics.put("version_generacion", "contexto-pagina-estado-v2");
+        metrics.put("version_generacion", "contexto-reservado-extractos-v3");
         metrics.put("pasajes_generador", selected);
         String prompt =
             "<EVIDENCIA>" +
@@ -167,6 +135,63 @@ public class QueryService {
             store.source(f.id(), analyst, models.digest());
         metrics.put("total_ms", ms(start));
         return new Trace(answer, metrics);
+    }
+
+    private static String passage(DocumentStore.Source source, int id) {
+        return (
+            "\n<PASAJE id=" +
+            id +
+            ">\nFuente: " +
+            source.documento() +
+            " · clasificación " +
+            source.categoria() +
+            " · versión " +
+            source.version() +
+            " · página física " +
+            source.pagina() +
+            "\n" +
+            source.extracto().replace("</PASAJE>", "[fin citado]") +
+            "\n</PASAJE>\n"
+        );
+    }
+
+    public static List<DocumentStore.Source> boundedContext(
+        List<DocumentStore.Source> hits,
+        java.util.function.UnaryOperator<DocumentStore.Source> expand,
+        int budget
+    ) {
+        var selected = new ArrayList<DocumentStore.Source>();
+        int used = 0;
+        for (int index = 0; index < hits.size(); index++) {
+            var hit = hits.get(index);
+            if (
+                selected
+                    .stream()
+                    .anyMatch(
+                        source ->
+                            source.documento().equals(hit.documento()) &&
+                            source.version().equals(hit.version()) &&
+                            source.pagina() == hit.pagina() &&
+                            source.paginaFinal() == hit.paginaFinal() &&
+                            source.extracto().contains(hit.extracto())
+                    )
+            ) continue;
+            int reserved = 0;
+            for (int later = index + 1; later < hits.size(); later++) {
+                reserved += passage(hits.get(later), later + 1).length();
+            }
+            var source = expand.apply(hit);
+            if (used + passage(source, selected.size() + 1).length() + reserved > budget) source = hit;
+            int length = passage(source, selected.size() + 1).length();
+            if (used + length > budget || !safeEvidence(source.extracto())) continue;
+            selected.add(source);
+            used += length;
+        }
+        return List.copyOf(selected);
+    }
+
+    private static String literal(String text) {
+        return text.replaceAll("[\\s\\p{Z}]+", " ").strip().toLowerCase(Locale.ROOT);
     }
 
     public record Recovery(
@@ -276,7 +301,15 @@ public class QueryService {
                     if (!reference.isIntegralNumber() || !reference.canConvertToInt()) {
                         return insufficient();
                     }
-                    claim.append(" [").append(reference.asInt()).append("]");
+                    int id = reference.asInt();
+                    if (
+                        id < 1 ||
+                        id > sources.size() ||
+                        !literal(sources.get(id - 1).extracto()).contains(literal(text))
+                    ) {
+                        return insufficient();
+                    }
+                    claim.append(" [").append(id).append("]");
                 }
                 if (!validate(claim.toString(), sources).estado().equals("RESPONDIDA")) {
                     return insufficient();

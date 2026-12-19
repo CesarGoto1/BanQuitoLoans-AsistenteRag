@@ -1,5 +1,14 @@
-export function createApi({ base = "/api/rag", fetchImpl = globalThis.fetch } = {}) {
+export function createApi({ base = "/api/rag", fetchImpl = globalThis.fetch, onUnauthorized } = {}) {
   let csrf = "";
+  async function transport(url, options) {
+    try {
+      return await fetchImpl(url, options);
+    } catch (failure) {
+      if (failure.name === "AbortError") throw failure;
+      throw new Error("No pudimos conectar con BanQuito. Revisa tu conexión y vuelve a intentarlo.");
+    }
+  }
+
   async function request(path, { method = "GET", body, signal } = {}) {
     const headers = {};
     if (method !== "GET") headers["X-CSRF-TOKEN"] = csrf;
@@ -7,13 +16,16 @@ export function createApi({ base = "/api/rag", fetchImpl = globalThis.fetch } = 
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(body);
     }
-    const res = await fetchImpl(base + path, { method, headers, body, signal, credentials: "same-origin" });
+    const res = await transport(base + path, { method, headers, body, signal, credentials: "same-origin" });
     if (!res.ok) {
       let p = {};
       try {
         p = await res.json();
       } catch {}
-      throw new Error(p.detail || `Error ${res.status}. Intente nuevamente.`);
+      if (res.status === 401) onUnauthorized?.();
+      const error = new Error(p.detail || `Error ${res.status}. Intente nuevamente.`);
+      error.status = res.status;
+      throw error;
     }
     if (res.status === 204 || res.headers.get("content-length") === "0") return null;
     const text = await res.text();
@@ -38,7 +50,7 @@ export function createApi({ base = "/api/rag", fetchImpl = globalThis.fetch } = 
     },
     clear: () => request("/consultas", { method: "DELETE" }),
     async stream(pregunta, onEvent, signal) {
-      const r = await fetchImpl(base + "/consultas/stream", {
+      const r = await transport(base + "/consultas/stream", {
         method: "POST",
         credentials: "same-origin",
         signal,
@@ -47,7 +59,10 @@ export function createApi({ base = "/api/rag", fetchImpl = globalThis.fetch } = 
       });
       if (!r.ok) {
         const p = await r.json();
-        throw new Error(p.detail || `Error ${r.status}`);
+        if (r.status === 401) onUnauthorized?.();
+        const error = new Error(p.detail || `Error ${r.status}`);
+        error.status = r.status;
+        throw error;
       }
       await readEvents(r.body, onEvent);
     },

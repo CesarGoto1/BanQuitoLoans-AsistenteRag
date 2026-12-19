@@ -55,3 +55,35 @@ test("SSE con CRLF dividido entre chunks conserva los eventos", async () => {
   await readEvents(stream, (type, data) => events.push({ type, data }));
   assert.deepEqual(events, [{ type: "final", data: { respuesta: "correcta" } }]);
 });
+
+test("solo una sesión inválida notifica expiración; una denegación conserva la cuenta", async () => {
+  let count = 0;
+  for (const status of [403, 401]) {
+    const api = createApi({
+      onUnauthorized: () => count++,
+      fetchImpl: async () => new Response(JSON.stringify({ detail: "Acceso no permitido" }), { status }),
+    });
+    await assert.rejects(
+      () => api.request("/documentos"),
+      (error) => error.status === status,
+    );
+  }
+  assert.equal(count, 1);
+});
+test("los errores de red son legibles y la cancelación mantiene AbortError", async () => {
+  const api = createApi({
+    fetchImpl: async () => {
+      throw new TypeError("Failed to fetch");
+    },
+  });
+  await assert.rejects(() => api.request("/sesiones"), /No pudimos conectar con BanQuito/);
+  const cancel = createApi({
+    fetchImpl: async () => {
+      throw new DOMException("Cancelado", "AbortError");
+    },
+  });
+  await assert.rejects(
+    () => cancel.request("/sesiones"),
+    (error) => error.name === "AbortError",
+  );
+});

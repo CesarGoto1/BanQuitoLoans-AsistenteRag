@@ -131,13 +131,13 @@ class CoreTest {
         );
         assertThat(
             QueryService.validateStructured(
-                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"Monto USD 30000\",\"fuentes\":[1]}]}",
+                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"Monto USD 30.000,00\",\"fuentes\":[1]}]}",
                 List.of(source)
             ).estado()
         ).isEqualTo("RESPONDIDA");
         assertThat(
             QueryService.validateStructured(
-                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"Monto USD 30000\",\"fuentes\":[]}]}",
+                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"Monto USD 30.000,00\",\"fuentes\":[]}]}",
                 List.of(source)
             ).estado()
         ).isEqualTo("SIN_EVIDENCIA");
@@ -199,6 +199,81 @@ class CoreTest {
                 List.of(source)
             ).estado()
         ).isEqualTo("SIN_EVIDENCIA");
+    }
+
+    @Test
+    void expandedContextReservesSpaceForLowerRankedEvidence() {
+        var hits = new ArrayList<DocumentStore.Source>();
+        for (int i = 1; i <= 5; i++) hits.add(
+            new DocumentStore.Source(
+                UUID.randomUUID(),
+                "Documento " + i,
+                "1",
+                i,
+                i,
+                "Sección",
+                "Dato " + i + " ".repeat(900),
+                .9
+            )
+        );
+        var selected = QueryService.boundedContext(
+            hits,
+            hit ->
+                new DocumentStore.Source(
+                    hit.id(),
+                    hit.documento(),
+                    hit.version(),
+                    hit.pagina(),
+                    hit.paginaFinal(),
+                    hit.seccion(),
+                    hit.extracto() + "ampliación ".repeat(250),
+                    hit.similitud()
+                ),
+            6000
+        );
+        assertThat(selected)
+            .extracting(DocumentStore.Source::id)
+            .containsExactlyElementsOf(hits.stream().map(DocumentStore.Source::id).toList());
+    }
+
+    @Test
+    void literalClaimsCannotParaphraseOrBorrowAnotherSourcesEvidence() {
+        var first = new DocumentStore.Source(
+            UUID.randomUUID(),
+            "Prueba",
+            "1",
+            1,
+            1,
+            "Título",
+            "La oficina abre los martes.\nServicio presencial.",
+            .8
+        );
+        var second = new DocumentStore.Source(
+            UUID.randomUUID(),
+            "Otro",
+            "1",
+            2,
+            2,
+            "Otra sección",
+            "La oficina abre los jueves.",
+            .8
+        );
+        for (String text : List.of("La oficina abre los jueves.", "La oficina cierra los martes.")) {
+            assertThat(
+                QueryService.validateStructured(
+                    "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"" +
+                        text +
+                        "\",\"fuentes\":[1]}]}",
+                    List.of(first, second)
+                ).fuentes()
+            ).isEmpty();
+        }
+        assertThat(
+            QueryService.validateStructured(
+                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"La oficina abre los martes. Servicio presencial.\",\"fuentes\":[1]}]}",
+                List.of(first, second)
+            ).estado()
+        ).isEqualTo("RESPONDIDA");
     }
 
     @Test

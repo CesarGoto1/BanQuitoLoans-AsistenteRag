@@ -34,12 +34,12 @@ writeFileSync(
   resolve(dir, "main.js"),
   `import React from "react";
 import { createRoot } from "react-dom/client";
-import { AsistenteVirtual, GestionDocumental } from "@banquito/asistente-rag";
+import { AsistenteVirtual, AsistenteFlotante, GestionDocumental } from "@banquito/asistente-rag";
 import "@banquito/asistente-rag/styles.css";
 createRoot(document.getElementById("root")).render(
   React.createElement(AsistenteVirtual, { api: { stream: async () => {} } }),
 );
-console.log(GestionDocumental);
+console.log(GestionDocumental, AsistenteFlotante);
 `,
 );
 run(["install", "--ignore-scripts"], dir);

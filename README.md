@@ -4,6 +4,8 @@ Aplicación académica independiente: cliente consulta documentos; analista admi
 
 **Estado actual del corpus Grupo B:** 14 PDF reales verificados, 1.470 páginas registradas y 3.540 embeddings BGE-M3 almacenados en una base privada de evaluación. Dieciocho páginas de tablas escaneadas requieren revisión de OCR y sus fragmentos quedan excluidos de las respuestas. El arranque local actual utiliza `scripts/iniciar.ps1 -BaseNativa`. Consulte [comandos, cobertura y pruebas del Grupo B](docs/pruebas-grupo-b.md) y el informe privado `reports/grupo-b/INFORME_FINAL.md` para los resultados de esta validación.
 
+Las respuestas documentales utilizan extractos seleccionados por el modelo y verificados contra la fuente citada. La recuperación reserva espacio para los fragmentos posteriores antes de ampliar el contexto de una página. Esta verificación no certifica vigencia legal ni sustituye la revisión de pertinencia del analista.
+
 Los ejemplos sintéticos descritos más adelante se conservan para pruebas aisladas. La evaluación del Grupo B utiliza exclusivamente los originales y su base separada. Las instrucciones de Docker permanecen como alternativa de instalación; esta sesión validó los servicios nativos privados.
 
 
