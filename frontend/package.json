@@ -1,0 +1,24 @@
+{
+  "name": "@banquito/asistente-rag",
+  "version": "1.0.0",
+  "type": "module",
+  "files": ["dist-lib"],
+  "main": "./dist-lib/asistente-rag.js",
+  "exports": { ".": "./dist-lib/asistente-rag.js", "./styles.css": "./dist-lib/asistente-rag.css" },
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "test": "node --test test/*.test.js",
+    "test:package": "node test/package-consumer.js"
+  },
+  "peerDependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.7",
+    "@vitejs/plugin-react": "6.1.2"
+  },
+  "engines": { "node": ">=22.12.0", "npm": ">=11" }
+}

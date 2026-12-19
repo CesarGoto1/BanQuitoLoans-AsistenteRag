@@ -1,0 +1,6 @@
+BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-02 Version retirada
+
+Version retirada de prueba. El monto maximo anterior del caso era USD 20.000. No usar como evidencia vigente.
+
+Documento ficticio para comparar recuperacion y generacion local.

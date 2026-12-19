@@ -1,0 +1,51 @@
+server:
+  address: 127.0.0.1
+  port: ${RAG_HTTP_PORT:8112}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+spring:
+  application.name: banquito-asistente-rag
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${RAG_DB_PORT:5433}/${RAG_DB_NAME:banquito_rag}
+    username: rag
+    password: ${RAG_DB_PASSWORD}
+    hikari.maximum-pool-size: 5
+  servlet.multipart:
+    max-file-size: 20MB
+    max-request-size: 21MB
+  mvc.async.request-timeout: 430000
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      init.pull-model-strategy: never
+      chat:
+        model: ${OLLAMA_CHAT_MODEL:qwen3:8b}
+        temperature: ${RAG_TEMPERATURE:0.1}
+        num-ctx: ${RAG_CONTEXT_TOKENS:4096}
+        num-predict: ${RAG_OUTPUT_TOKENS:384}
+      embedding.model: ${OLLAMA_EMBEDDING_MODEL:bge-m3}
+management.endpoints.web.exposure.include: health
+management.endpoint.health.show-details: never
+rag:
+  top-k: ${RAG_TOP_K:5}
+  similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.5}
+  chunk-tokens: ${RAG_CHUNK_TOKENS:400}
+  overlap-tokens: ${RAG_OVERLAP_TOKENS:50}
+  embedding-dimensions: ${RAG_EMBEDDING_DIMENSIONS:1024}
+  embedding-model: ${OLLAMA_EMBEDDING_MODEL:bge-m3}
+  chat-model: ${OLLAMA_CHAT_MODEL:qwen3:8b}
+  ollama-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+  storage: ${RAG_STORAGE:../data/originales}
+  thinking: ${RAG_THINKING:false}
+  temperature: ${RAG_TEMPERATURE:0.1}
+  context-tokens: ${RAG_CONTEXT_TOKENS:4096}
+  output-tokens: ${RAG_OUTPUT_TOKENS:384}
+  worker: ${RAG_WORKER:true}
+  client-user: ${RAG_CLIENT_USER:cliente}
+  client-password: ${RAG_CLIENT_PASSWORD}
+  analyst-user: ${RAG_ANALYST_USER:analista}
+  analyst-password: ${RAG_ANALYST_PASSWORD}

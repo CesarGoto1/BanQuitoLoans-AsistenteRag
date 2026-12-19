@@ -1,0 +1,86 @@
+[
+  {
+    "numero": 1,
+    "nombre": "1. LIBROI-Codificacion-JPRFM.pdf",
+    "paginas": 984,
+    "sha256": "8ce794d797a8e6752fe163d5f7eafbd62ab88c45b8e02286e0675f19bc4f1862"
+  },
+  {
+    "numero": 2,
+    "nombre": "2. Circular-No.-SB-IG-2024-0018-C-–-Disposiciones-para-castigos-anticipados.pdf",
+    "paginas": 3,
+    "sha256": "a5b5d43c0d4f561507e44f4f86e109d6a1a7f75791c8121b8d00734c458d5515"
+  },
+  {
+    "numero": 3,
+    "nombre": "3. CODIGO-ORGANICO-MONETARIO-Y-FINANCIERO.pdf",
+    "paginas": 342,
+    "sha256": "4100a1fe2970bc612f6942c65588282d2db580ee5f9a9289120fb8a7a44d84f8"
+  },
+  {
+    "numero": 4,
+    "nombre": "4. Resolucion-SB-2023-2208-usuarios-financieros.pdf",
+    "paginas": 5,
+    "sha256": "7be4206cc65a4654fce55a53bc41d0bb1c299cf2683955295d3ea7baa05fd3f8"
+  },
+  {
+    "numero": 5,
+    "nombre": "5. L1-XIII-cap-III.pdf",
+    "paginas": 22,
+    "sha256": "7cbddb6edac853d3ae4dcc6c57e480e2b2f3607d5cc96f4d01c75b2d9a09991a"
+  },
+  {
+    "numero": 6,
+    "nombre": "6. cogep.pdf",
+    "paginas": 79,
+    "sha256": "b7f65ff5bf21b70c3c8f351036fb0a026c54be7172cb76528318f387c7488e81"
+  },
+  {
+    "numero": 7,
+    "nombre": "7. SB-IG-2026-0023-C-Feriado-10-de-agosto.pdf",
+    "paginas": 3,
+    "sha256": "7c02998a909d60a9f7a951395422eb9334af94ff40ab8798542c0b1325512b99"
+  },
+  {
+    "numero": 8,
+    "nombre": "8. Ley-Organica-para-Defender-los-Derechos-de-los-Clientes-del-Sistema-Financiero-Nacional-y-Evitar-Cobros-Indebidos-y-Servicios-No-Solicitados.pdf",
+    "paginas": 16,
+    "sha256": "e92b55721b9a0a9a84176279dad6df4f581d9c17e7798a71392eda06671f78fa"
+  },
+  {
+    "numero": 9,
+    "nombre": "9. tarifa-gasto-de-cobranza.pdf",
+    "paginas": 1,
+    "sha256": "3cc11b9ee14b4d15ff0d0f465bd9198ed7189a06fe3ec652732e39a34fca4225"
+  },
+  {
+    "numero": 10,
+    "nombre": "10. Politica-cobranza-BanQuito.pdf",
+    "paginas": 3,
+    "sha256": "d1f8495d32712c48749272290e77c52654baffdb296b77e4e11a93317251d3bc"
+  },
+  {
+    "numero": 11,
+    "nombre": "11. Red-oficinas-horarios-BanQuito.pdf",
+    "paginas": 2,
+    "sha256": "42def6adac642043f65e4e37b05cab5192abb84d840b86907b58bf929135534b"
+  },
+  {
+    "numero": 12,
+    "nombre": "12. Guia-tabla-amortizacion-BanQuito.pdf",
+    "paginas": 4,
+    "sha256": "f7c1ef36a1535c63c3b73cb3cd28d48b5ea06aa762678523d038a9096ed0cd34"
+  },
+  {
+    "numero": 13,
+    "nombre": "13. Pagos-anticipados-BanQuito.pdf",
+    "paginas": 3,
+    "sha256": "81bd6936bb2ae5c71df57bab797749c49474687d5021ec9ae665b614239ad66a"
+  },
+  {
+    "numero": 14,
+    "nombre": "14. Condiciones-credito-consumo-BanQuito.pdf",
+    "paginas": 3,
+    "sha256": "9437360b9f72ed53cd6b4b447913fdd049e836e081016d5dcab8fcb6edbceea2"
+  }
+]

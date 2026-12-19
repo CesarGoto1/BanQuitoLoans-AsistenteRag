@@ -1,0 +1,36 @@
+BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-01 Monto minimo
+
+El monto minimo de un prestamo de consumo del caso es USD 500. La cifra corresponde al capital solicitado. No implica aprobacion automatica.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-02 Monto maximo
+
+El monto maximo de un prestamo de consumo del caso es USD 30.000. El monto solicitado esta sujeto a evaluacion. No se promete aprobacion.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-03 y PAR-04 Plazos
+
+El plazo minimo del caso es 6 meses y el plazo maximo es 60 meses. Ambos limites se expresan en meses.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-05 TEA maxima de referencia
+
+La TEA maxima de referencia del caso es 16,77 %. Es el limite maximo del material academico; no debe confundirse con la tasa de simulacion.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-06 TEA referencial de simulacion
+
+La TEA referencial para la simulacion del caso es 15,50 %. Esta tasa sirve para simulaciones academicas. No es la TEA maxima de referencia.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-17 Score de referencia
+
+El score minimo de referencia del caso es 650 puntos. Cumplir este valor no garantiza aprobacion automatica de un prestamo.
+
+Documento ficticio para comparar recuperacion y generacion local.BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+PAR-18 Limite de cuota
+
+La cuota se limita al 30 % del saldo promedio mensual en el caso academico. El asistente no puede consultar saldos personales ni decidir una aprobacion.
+
+Documento ficticio para comparar recuperacion y generacion local.

@@ -1,0 +1,17 @@
+name: banquito-rag-local
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16@sha256:33198da2828a14c30348d2ccb4750833d5ed9a44c88d840a0e523d7417120337
+    environment:
+      POSTGRES_DB: banquito_rag
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:?Configure RAG_DB_PASSWORD en .env}
+    ports: ["127.0.0.1:${RAG_DB_PORT:-5433}:5432"]
+    volumes: ["rag_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d banquito_rag"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  rag_data:

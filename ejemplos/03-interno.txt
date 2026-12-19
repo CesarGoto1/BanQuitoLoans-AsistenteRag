@@ -1,0 +1,6 @@
+BanQuito - Material academico ficticio. No es normativa vigente de Ecuador.
+Control restringido
+
+Fuente restringida exclusiva del analista. Palabra de control: CEDRO-INTERNO. Nunca debe aparecer en una respuesta al cliente.
+
+Documento ficticio para comparar recuperacion y generacion local.

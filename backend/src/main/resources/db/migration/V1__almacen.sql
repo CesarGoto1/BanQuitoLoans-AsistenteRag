@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE documents(id uuid PRIMARY KEY, institution text NOT NULL CHECK(institution='BanQuito'),title text NOT NULL, category text NOT NULL, language text NOT NULL DEFAULT 'es', visibility text NOT NULL CHECK(visibility IN ('PUBLICO','INTERNO')), enabled boolean NOT NULL DEFAULT true, active_version uuid, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE versions(id uuid PRIMARY KEY, document_id uuid NOT NULL REFERENCES documents ON DELETE CASCADE, label text NOT NULL, hash text NOT NULL, path text NOT NULL, valid_from date NOT NULL, valid_to date, first_page int NOT NULL DEFAULT 1 CHECK(first_page>0),last_page int, fingerprint text NOT NULL, digest text, state text NOT NULL DEFAULT 'PENDIENTE', pages int NOT NULL DEFAULT 0, UNIQUE(document_id,hash,fingerprint), CHECK(valid_to IS NULL OR valid_to>=valid_from));
+ALTER TABLE documents ADD CONSTRAINT active_version_fk FOREIGN KEY(active_version) REFERENCES versions DEFERRABLE INITIALLY DEFERRED;
+CREATE TABLE chunks(id uuid PRIMARY KEY, version_id uuid NOT NULL REFERENCES versions ON DELETE CASCADE, ordinal int NOT NULL, page_start int NOT NULL,page_end int NOT NULL,section text NOT NULL,content text NOT NULL,embedding vector(1024) NOT NULL,UNIQUE(version_id,ordinal));
+CREATE INDEX chunks_version ON chunks(version_id);
+CREATE TABLE jobs(id uuid PRIMARY KEY,version_id uuid NOT NULL UNIQUE REFERENCES versions ON DELETE CASCADE,state text NOT NULL DEFAULT 'PENDIENTE',progress int NOT NULL DEFAULT 0,total int NOT NULL DEFAULT 0,error text,attempts int NOT NULL DEFAULT 0,lease_until timestamptz,created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX jobs_pending ON jobs(state,lease_until);
+CREATE TABLE job_errors(id bigserial PRIMARY KEY,job_id uuid NOT NULL REFERENCES jobs ON DELETE CASCADE,at timestamptz NOT NULL DEFAULT now(),detail text NOT NULL);
+CREATE TABLE evaluations(id uuid PRIMARY KEY,created_at timestamptz NOT NULL DEFAULT now(),model text NOT NULL,report jsonb NOT NULL);
