@@ -277,6 +277,39 @@ class CoreTest {
     }
 
     @Test
+    void literalClaimsTolerateBulletsQuotesAndFinalPunctuationButNotNewFigures() {
+        var source = new DocumentStore.Source(
+            UUID.randomUUID(),
+            "Guía",
+            "1",
+            1,
+            1,
+            "Partes de la cuota",
+            "Cada cuota mensual tiene tres partes:\n\u2022 Capital: la parte que reduce la deuda.\n\u2022 Interés: el costo del dinero prestado.\n\u2022 Seguro de desgravamen: un valor fijo mensual.",
+            .8
+        );
+        String json =
+            "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[" +
+            "{\"texto\":\"Cada cuota mensual tiene tres partes\",\"fuentes\":[1]}," +
+            "{\"texto\":\"Capital: la parte que reduce la deuda\",\"fuentes\":[1]}," +
+            "{\"texto\":\"\u201CInterés: el costo del dinero prestado.\u201D\",\"fuentes\":[1]}," +
+            "{\"texto\":\"\u2022 Seguro de desgravamen: un valor fijo mensual.\",\"fuentes\":[1]}]}";
+        var result = QueryService.validateStructured(json, List.of(source));
+        assertThat(result.estado()).isEqualTo("RESPONDIDA");
+        assertThat(result.respuesta()).contains("Capital", "Interés", "Seguro de desgravamen");
+        String five =
+            json.substring(0, json.length() - 2) +
+            ",{\"texto\":\"Capital: la parte que reduce la deuda\",\"fuentes\":[1]}]}";
+        assertThat(QueryService.validateStructured(five, List.of(source)).estado()).isEqualTo("SIN_EVIDENCIA");
+        assertThat(
+            QueryService.validateStructured(
+                "{\"estado_evidencia\":\"DISPONIBLE\",\"afirmaciones\":[{\"texto\":\"Cada cuota mensual tiene cuatro partes\",\"fuentes\":[1]}]}",
+                List.of(source)
+            ).estado()
+        ).isEqualTo("SIN_EVIDENCIA");
+    }
+
+    @Test
     void implicitProductContextPreservesExplicitNormativeRequests() {
         assertThat(QueryService.contextualize("¿Cuál es el plazo mínimo del crédito?")).contains(
             "Crédito de consumo de BanQuito."

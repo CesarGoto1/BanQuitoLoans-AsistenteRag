@@ -1,5 +1,5 @@
 server:
-  address: 127.0.0.1
+  address: ${RAG_HTTP_ADDRESS:127.0.0.1}
   port: ${RAG_HTTP_PORT:8112}
   servlet:
     session:
@@ -10,8 +10,8 @@ server:
 spring:
   application.name: banquito-asistente-rag
   datasource:
-    url: jdbc:postgresql://127.0.0.1:${RAG_DB_PORT:5433}/${RAG_DB_NAME:banquito_rag}
-    username: rag
+    url: jdbc:postgresql://${RAG_DB_HOST:127.0.0.1}:${RAG_DB_PORT:5433}/${RAG_DB_NAME:banquito_rag}${RAG_DB_PARAMS:}
+    username: ${RAG_DB_USER:rag}
     password: ${RAG_DB_PASSWORD}
     hikari.maximum-pool-size: 5
   servlet.multipart:
@@ -49,3 +49,5 @@ rag:
   client-password: ${RAG_CLIENT_PASSWORD}
   analyst-user: ${RAG_ANALYST_USER:analista}
   analyst-password: ${RAG_ANALYST_PASSWORD}
+  # Login único de BanQuito (microservicio Identidad y Acceso)
+  identidad-url: ${RAG_IDENTIDAD_URL:http://127.0.0.1:8109}

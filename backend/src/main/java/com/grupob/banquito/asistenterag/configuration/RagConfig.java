@@ -35,7 +35,7 @@ public record RagConfig(
         );
         if (
             ollamaUrl != null &&
-            !java.util.Set.of("127.0.0.1", "localhost", "::1", "[::1]").contains(
+            !java.util.Set.of("127.0.0.1", "localhost", "::1", "[::1]", "host.docker.internal", "ollama").contains(
                 java.net.URI.create(ollamaUrl).getHost()
             )
         ) throw new IllegalArgumentException("Ollama debe ser local");

@@ -12,6 +12,9 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import java.util.Optional;
+import static org.mockito.Mockito.when;
 
 @WebMvcTest(SessionController.class)
 @Import(SecurityConfig.class)
@@ -39,6 +42,9 @@ class AccessTest {
 
     @Autowired
     MockMvc mvc;
+
+    @MockitoBean
+    IdentidadBanquito identidad;
 
     @Test
     void anonymousAndCsrf() throws Exception {
@@ -90,5 +96,41 @@ class AccessTest {
         var session = (org.springframework.mock.web.MockHttpSession) result.getRequest().getSession();
         mvc.perform(get("/api/rag/sesiones").session(session)).andExpect(jsonPath("$.rol").value("CLIENTE"));
         mvc.perform(delete("/api/rag/sesiones").session(session).with(csrf())).andExpect(status().isOk());
+    }
+
+    @Test
+    void loginWithBanquitoIdentity() throws Exception {
+        when(identidad.buscar("1700000001")).thenReturn(
+            Optional.of(new IdentidadBanquito.Usuario("1700000001", "Cliente Demo", "CLIENTE"))
+        );
+        var result = mvc
+            .perform(
+                post("/api/rag/sesiones/identidad")
+                    .with(csrf())
+                    .contentType("application/json")
+                    .content("{\"cedula\":\"1700000001\"}")
+            )
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.rol").value("CLIENTE"))
+            .andReturn();
+        var session = (org.springframework.mock.web.MockHttpSession) result.getRequest().getSession();
+        mvc.perform(get("/api/rag/sesiones").session(session))
+            .andExpect(jsonPath("$.usuario").value("1700000001"))
+            .andExpect(jsonPath("$.rol").value("CLIENTE"));
+        mvc.perform(get("/api/rag/documentos").session(session)).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void unknownOrMalformedIdentityIsRejected() throws Exception {
+        when(identidad.buscar("1799999999")).thenReturn(Optional.empty());
+        mvc.perform(
+            post("/api/rag/sesiones/identidad").with(csrf()).contentType("application/json").content("{\"cedula\":\"1799999999\"}")
+        ).andExpect(status().isUnauthorized());
+        mvc.perform(
+            post("/api/rag/sesiones/identidad").with(csrf()).contentType("application/json").content("{\"cedula\":\"12ab\"}")
+        ).andExpect(status().isBadRequest());
+        mvc.perform(
+            post("/api/rag/sesiones/identidad").contentType("application/json").content("{\"cedula\":\"1700000001\"}")
+        ).andExpect(status().isForbidden());
     }
 }

@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -19,7 +20,8 @@ def main():
         raise ValueError("Directorio de proceso diferente")
     try:
         process = psutil.Process(saved["Pid"])
-        started = datetime.fromisoformat(saved["Started"].replace("Z", "+00:00")).timestamp()
+        iso = re.sub(r"(\.\d{6})\d+", r"\1", saved["Started"].replace("Z", "+00:00"))
+        started = datetime.fromisoformat(iso).timestamp()
         if abs(process.create_time() - started) > 0.1:
             raise ValueError("El PID fue reutilizado")
         if str(root).casefold() not in " ".join(process.cmdline()).casefold():

@@ -39,7 +39,7 @@ class SecurityConfig {
             .csrf(c -> c.csrfTokenRepository(new HttpSessionCsrfTokenRepository()))
             .authorizeHttpRequests(a ->
                 a
-                    .requestMatchers("/api/rag/sesiones", "/api/rag/estado", "/actuator/health")
+                    .requestMatchers("/api/rag/sesiones", "/api/rag/sesiones/identidad", "/api/rag/estado", "/actuator/health")
                     .permitAll()
                     .requestMatchers(
                         "/api/rag/documentos/**",

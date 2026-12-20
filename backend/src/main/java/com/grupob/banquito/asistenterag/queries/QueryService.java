@@ -190,8 +190,14 @@ public class QueryService {
         return List.copyOf(selected);
     }
 
-    private static String literal(String text) {
-        return text.replaceAll("[\\s\\p{Z}]+", " ").strip().toLowerCase(Locale.ROOT);
+    public static final int MAX_ASSERTIONS = 4;
+
+    static String literal(String text) {
+        String s = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFC);
+        s = s.replaceAll("[\\u2022\\u00B7\\u25AA\\u25CF\\u25E6\\u2023\\u2043\\uF0B7\\u2013\\u2014]", " ");
+        s = s.replaceAll("[\"'\\u201C\\u201D\\u2018\\u2019\\u00AB\\u00BB]", "");
+        s = s.replaceAll("[\\s\\p{Z}]+", " ").strip().toLowerCase(Locale.ROOT);
+        return s.replaceAll("[\\s.;:,]+$", "");
     }
 
     public record Recovery(
@@ -284,7 +290,7 @@ public class QueryService {
             if (!node.path("estado_evidencia").asText().equals("DISPONIBLE")) {
                 return insufficient();
             }
-            if (!assertions.isArray() || assertions.isEmpty() || assertions.size() > 2) {
+            if (!assertions.isArray() || assertions.isEmpty() || assertions.size() > MAX_ASSERTIONS) {
                 return insufficient();
             }
             StringBuilder result = new StringBuilder();
