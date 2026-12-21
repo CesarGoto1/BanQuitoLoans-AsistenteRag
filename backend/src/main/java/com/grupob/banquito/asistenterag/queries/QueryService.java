@@ -229,15 +229,11 @@ public class QueryService {
         long e = System.nanoTime();
         String retrieval = contextualize(question);
         var scope = store.referenceScope(question, analyst);
-        String sourceType = scope.isPresent() ? "REFERENCIA_EXPLICITA" : "NORMATIVA_O_REFERENCIA";
-        if (scope.isEmpty() && !explicitNormativeSource(question)) {
-            scope = Optional.of(store.productPolicyScope(analyst));
-            sourceType = "POLITICA_BANQUITO";
-        }
+        // Búsqueda general: sin referencia explícita a un documento se busca en todas las fuentes
+        // autorizadas (políticas, normativa y tarifarios), sin importar su categoría.
+        String sourceType = scope.isPresent() ? "REFERENCIA_EXPLICITA" : "TODAS_LAS_FUENTES";
         if (scope.isPresent()) {
-            if (!sourceType.equals("POLITICA_BANQUITO")) {
-                retrieval += "\nDocumento solicitado: " + String.join("; ", scope.get().titles());
-            }
+            retrieval += "\nDocumento solicitado: " + String.join("; ", scope.get().titles());
         }
         if (question.length() < 100 && !history.isEmpty()) retrieval =
             history.getLast() + "\nSeguimiento: " + question;
